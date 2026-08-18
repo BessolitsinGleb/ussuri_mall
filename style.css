@@ -124,8 +124,8 @@ a {
 .logo__mark {
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--orange);
+  border-radius: 50%;
+  background: var(--blue-deep);
   color: var(--white);
   font-family: var(--font-display);
   font-size: 15px;
@@ -134,6 +134,7 @@ a {
   justify-content: center;
   letter-spacing: 0.5px;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .logo__text {
