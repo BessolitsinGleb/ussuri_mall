@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Уссури Молл — торговый центр в Уссурийске</title>
+    <meta
+      name="description"
+      content="Директория ТЦ «Уссури Молл»: карта магазинов по этажам, каталог магазинов и информация о торговом центре."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================= ШАПКА ============================= -->
+    <header class="site-header">
+      <div class="site-header__inner container">
+        <a href="#" class="logo" data-tab-link="map">
+          <span class="logo__mark">УМ</span>
+          <span class="logo__text">
+            <span class="logo__title">Уссури Молл</span>
+            <span class="logo__subtitle">Уссурийск</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Основная навигация" role="tablist">
+          <button
+            type="button"
+            class="main-nav__btn active"
+            data-tab="map"
+            role="tab"
+            aria-selected="true"
+          >
+            <span class="main-nav__num">01</span> Карта ТЦ
+          </button>
+          <button
+            type="button"
+            class="main-nav__btn"
+            data-tab="catalog"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="main-nav__num">02</span> Каталог магазинов
+          </button>
+          <button
+            type="button"
+            class="main-nav__btn"
+            data-tab="info"
+            role="tab"
+            aria-selected="false"
+          >
+            <span class="main-nav__num">03</span> О торговом центре
+          </button>
+        </nav>
+
+        <button
+          type="button"
+          class="burger"
+          id="burger-btn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============================= КАРТА ТЦ ============================= -->
+      <section id="tab-map" class="tab-panel">
+        <div class="container">
+          <div class="page-eyebrow">
+            <span class="page-eyebrow__tag">Директория</span>
+            <h1 class="page-title">Карта магазинов</h1>
+            <p class="page-lead">
+              Найдите нужный магазин на плане этажа. Нажмите на название, чтобы
+              открыть карточку с подробной информацией.
+            </p>
+          </div>
+
+          <div class="map-toolbar">
+            <div class="floor-switch" role="tablist" aria-label="Выбор этажа">
+              <button
+                type="button"
+                class="floor-switch__btn active"
+                data-floor="1"
+                aria-pressed="true"
+              >
+                <span class="floor-switch__num">1</span>
+                <span class="floor-switch__label">этаж</span>
+              </button>
+              <button
+                type="button"
+                class="floor-switch__btn"
+                data-floor="2"
+                aria-pressed="false"
+              >
+                <span class="floor-switch__num">2</span>
+                <span class="floor-switch__label">этаж</span>
+              </button>
+            </div>
+
+            <div class="map-legend">
+              <span class="map-legend__item"
+                ><i class="dot dot--anchor"></i>Якорный магазин</span
+              >
+              <span class="map-legend__item"
+                ><i class="dot dot--shop"></i>Магазин / группа магазинов</span
+              >
+              <span class="map-legend__item"
+                ><i class="dot dot--atrium"></i>Атриум, эскалаторы</span
+              >
+            </div>
+          </div>
+
+          <!-- План 1 этажа -->
+          <div class="mall-map" id="floor-map-1">
+            <div class="mall-map__frame">
+              <span class="mall-map__compass" aria-hidden="true">N↑</span>
+              <span class="mall-map__floor-tag">1 этаж</span>
+              <div class="zone-grid zone-grid--floor1" id="zone-grid-1"></div>
+              <div class="entrance-marker entrance-marker--left">Вход №1</div>
+              <div class="entrance-marker entrance-marker--right">Вход №2</div>
+            </div>
+          </div>
+
+          <!-- План 2 этажа -->
+          <div class="mall-map" id="floor-map-2" hidden>
+            <div class="mall-map__frame">
+              <span class="mall-map__compass" aria-hidden="true">N↑</span>
+              <span class="mall-map__floor-tag">2 этаж</span>
+              <div class="zone-grid zone-grid--floor2" id="zone-grid-2"></div>
+              <div class="connector-marker">
+                ⇅ Эскалаторы и лестница с 1 этажа
+              </div>
+            </div>
+          </div>
+
+          <p class="map-disclaimer">
+            Схема носит ориентировочный характер и передаёт распределение
+            магазинов по зонам и этажам, а не точные архитектурные размеры и
+            пропорции помещений.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================= КАТАЛОГ ============================= -->
+      <section id="tab-catalog" class="tab-panel" hidden>
+        <div class="container">
+          <div class="page-eyebrow">
+            <span class="page-eyebrow__tag">Полный список</span>
+            <h1 class="page-title">Каталог магазинов</h1>
+            <p class="page-lead">
+              Все магазины, кафе и сервисы торгового центра. Используйте поиск и
+              фильтры, чтобы быстро найти нужный.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="catalog-search">
+              <svg
+                viewBox="0 0 24 24"
+                class="catalog-search__icon"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"
+                />
+              </svg>
+              <input
+                type="search"
+                id="catalog-search"
+                placeholder="Поиск магазина по названию…"
+                aria-label="Поиск магазина по названию"
+              />
+            </div>
+            <div class="catalog-floor-filter" id="catalog-floor-filter">
+              <button type="button" class="chip active" data-floor="all">
+                Все этажи
+              </button>
+              <button type="button" class="chip" data-floor="1">1 этаж</button>
+              <button type="button" class="chip" data-floor="2">2 этаж</button>
+            </div>
+          </div>
+
+          <div class="catalog-filters" id="catalog-category-filters"></div>
+
+          <p class="catalog-count" id="catalog-count"></p>
+
+          <div class="catalog-grid" id="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- ============================= О ТЦ ============================= -->
+      <section id="tab-info" class="tab-panel" hidden>
+        <div
+          class="info-hero img-placeholder img-placeholder--hero"
+          data-img-path="images/mall/hero_2.jpg"
+        >
+          <!-- <svg
+            viewBox="0 0 24 24"
+            class="img-placeholder__icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+            />
+          </svg> -->
+          <!-- <span class="img-placeholder__label"
+            >Фото фасада ТЦ «Уссури Молл»</span
+          >
+          <code class="img-placeholder__path">images/mall/hero.jpeg</code> -->
+        </div>
+
+        <div class="container info-content">
+          <div class="page-eyebrow">
+            <span class="page-eyebrow__tag">Справка</span>
+            <h1 class="page-title">О торговом центре</h1>
+            <p class="page-lead">
+              Раздел ниже подготовлен как набор блоков для заполнения — впишите
+              актуальную информацию о ТЦ.
+            </p>
+          </div>
+
+          <section class="info-section">
+            <h2>О торговом центре</h2>
+            <p class="placeholder-text">
+              [Добавьте общее описание торгового центра: концепция, площадь,
+              количество магазинов и якорные арендаторы]
+            </p>
+            <p class="placeholder-text">
+              [Дополнительный абзац описания — атмосфера, для кого рассчитан ТЦ,
+              чем отличается от других]
+            </p>
+          </section>
+
+          <section class="info-section">
+            <h2>История</h2>
+            <p class="placeholder-text">
+              [Добавьте информацию об истории открытия и развития торгового
+              центра]
+            </p>
+          </section>
+
+          <section class="info-section info-grid-2">
+            <div>
+              <h2>Часы работы</h2>
+              <table class="placeholder-table">
+                <tbody>
+                  <tr>
+                    <td>Пн – Чт</td>
+                    <td class="placeholder-text">—</td>
+                  </tr>
+                  <tr>
+                    <td>Пт – Сб</td>
+                    <td class="placeholder-text">—</td>
+                  </tr>
+                  <tr>
+                    <td>Вс</td>
+                    <td class="placeholder-text">—</td>
+                  </tr>
+                  <tr>
+                    <td>Администрация</td>
+                    <td class="placeholder-text">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h2>Контакты</h2>
+              <ul class="placeholder-list">
+                <li>
+                  <span>Адрес</span
+                  ><span class="placeholder-text">[адрес ТЦ]</span>
+                </li>
+                <li>
+                  <span>Телефон</span
+                  ><span class="placeholder-text">[телефон]</span>
+                </li>
+                <li>
+                  <span>Email</span
+                  ><span class="placeholder-text">[email]</span>
+                </li>
+                <li>
+                  <span>Соцсети</span
+                  ><span class="placeholder-text">[ссылки на соцсети]</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="info-section info-grid-2">
+            <div>
+              <h2>Как добраться</h2>
+              <p class="placeholder-text">
+                [Опишите варианты проезда: общественный транспорт, маршруты,
+                ориентиры для автомобилистов]
+              </p>
+            </div>
+            <div
+              class="img-placeholder img-placeholder--map"
+              data-img-path="images/mall/route-map.jpg"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="img-placeholder__icon"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 2C7.6 2 4 5.6 4 10c0 5.5 8 12 8 12s8-6.5 8-12c0-4.4-3.6-8-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
+                />
+              </svg>
+              <span class="img-placeholder__label"
+                >Карта проезда / схема парковки</span
+              >
+              <code class="img-placeholder__path"
+                >images/mall/route-map.jpg</code
+              >
+            </div>
+          </section>
+
+          <section class="info-section">
+            <h2>Парковка</h2>
+            <p class="placeholder-text">
+              [Информация о парковке: количество мест, стоимость, условия]
+            </p>
+          </section>
+
+          <section class="info-section">
+            <h2>Услуги и сервисы ТЦ</h2>
+            <div class="services-grid">
+              <div class="service-slot">
+                <span class="service-slot__icon">＋</span
+                ><span class="placeholder-text">[Услуга]</span>
+              </div>
+              <div class="service-slot">
+                <span class="service-slot__icon">＋</span
+                ><span class="placeholder-text">[Услуга]</span>
+              </div>
+              <div class="service-slot">
+                <span class="service-slot__icon">＋</span
+                ><span class="placeholder-text">[Услуга]</span>
+              </div>
+              <div class="service-slot">
+                <span class="service-slot__icon">＋</span
+                ><span class="placeholder-text">[Услуга]</span>
+              </div>
+              <div class="service-slot">
+                <span class="service-slot__icon">＋</span
+                ><span class="placeholder-text">[Услуга]</span>
+              </div>
+              <div class="service-slot">
+                <span class="service-slot__icon">＋</span
+                ><span class="placeholder-text">[Услуга]</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="info-section">
+            <h2>Аренда помещений</h2>
+            <p class="placeholder-text">
+              [Информация для арендаторов: свободные площади, условия аренды,
+              контакты отдела аренды]
+            </p>
+          </section>
+
+          <section class="info-section">
+            <h2>Фотогалерея</h2>
+            <div class="gallery-grid">
+              <div
+                class="img-placeholder"
+                data-img-path="images/mall/photo-1.jpg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="img-placeholder__icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                  />
+                </svg>
+                <span class="img-placeholder__label">Фото</span>
+                <code class="img-placeholder__path"
+                  >images/mall/photo-1.jpg</code
+                >
+              </div>
+              <div
+                class="img-placeholder"
+                data-img-path="images/mall/photo-2.jpg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="img-placeholder__icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                  />
+                </svg>
+                <span class="img-placeholder__label">Фото</span>
+                <code class="img-placeholder__path"
+                  >images/mall/photo-2.jpg</code
+                >
+              </div>
+              <div
+                class="img-placeholder"
+                data-img-path="images/mall/photo-3.jpg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="img-placeholder__icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                  />
+                </svg>
+                <span class="img-placeholder__label">Фото</span>
+                <code class="img-placeholder__path"
+                  >images/mall/photo-3.jpg</code
+                >
+              </div>
+              <div
+                class="img-placeholder"
+                data-img-path="images/mall/photo-4.jpg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="img-placeholder__icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                  />
+                </svg>
+                <span class="img-placeholder__label">Фото</span>
+                <code class="img-placeholder__path"
+                  >images/mall/photo-4.jpg</code
+                >
+              </div>
+              <div
+                class="img-placeholder"
+                data-img-path="images/mall/photo-5.jpg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="img-placeholder__icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                  />
+                </svg>
+                <span class="img-placeholder__label">Фото</span>
+                <code class="img-placeholder__path"
+                  >images/mall/photo-5.jpg</code
+                >
+              </div>
+              <div
+                class="img-placeholder"
+                data-img-path="images/mall/photo-6.jpg"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="img-placeholder__icon"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                  />
+                </svg>
+                <span class="img-placeholder__label">Фото</span>
+                <code class="img-placeholder__path"
+                  >images/mall/photo-6.jpg</code
+                >
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================= ПОДВАЛ ============================= -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="logo logo--footer">
+          <span class="logo__mark">УМ</span>
+          <span class="logo__text">
+            <span class="logo__title">Уссури Молл</span>
+            <span class="logo__subtitle">Уссурийск</span>
+          </span>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#" data-tab-link="map">Карта ТЦ</a></li>
+          <li><a href="#" data-tab-link="catalog">Каталог магазинов</a></li>
+          <li><a href="#" data-tab-link="info">О торговом центре</a></li>
+        </ul>
+
+        <div class="footer-contacts">
+          <p class="placeholder-text">[адрес ТЦ]</p>
+          <p class="placeholder-text">[телефон]</p>
+          <div class="footer-social">
+            <a href="#" class="social-placeholder" aria-label="Группа VK">VK</a>
+            <a href="#" class="social-placeholder" aria-label="Telegram-канал"
+              >TG</a
+            >
+            <a href="#" class="social-placeholder" aria-label="Instagram">IG</a>
+          </div>
+        </div>
+      </div>
+      <p class="site-footer__copy">
+        © 2026 «Уссури Молл», Уссурийск. Сайт создан в демонстрационных целях.
+      </p>
+    </footer>
+
+    <!-- ============================= КАРТОЧКА МАГАЗИНА ============================= -->
+    <div class="modal-overlay" id="shop-modal" hidden>
+      <div
+        class="modal shop-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shop-modal-title"
+      >
+        <button
+          type="button"
+          class="modal__close"
+          id="shop-modal-close"
+          aria-label="Закрыть карточку"
+        >
+          &times;
+        </button>
+
+        <div class="shop-modal__photo img-placeholder" id="shop-modal-photo">
+          <svg
+            viewBox="0 0 24 24"
+            class="img-placeholder__icon"
+            aria-hidden="true"
+          >
+            <path
+              d="M9.4 3h5.2l1 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3.4l1-2ZM12 8a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+            />
+          </svg>
+          <span class="img-placeholder__label">Фото магазина</span>
+          <code class="img-placeholder__path" id="shop-modal-photo-path"
+            >images/shops/…</code
+          >
+        </div>
+
+        <div class="shop-modal__body">
+          <div class="shop-modal__badges">
+            <span class="unit-code" id="shop-modal-code">Юнит —</span>
+            <span class="badge badge--category" id="shop-modal-category"
+              >Категория</span
+            >
+            <span class="badge badge--floor" id="shop-modal-floor">Этаж</span>
+          </div>
+
+          <h2 class="shop-modal__title" id="shop-modal-title">
+            Название магазина
+          </h2>
+          <p class="shop-modal__zone" id="shop-modal-zone">
+            Расположение на карте
+          </p>
+
+          <section class="shop-modal__section">
+            <h3>Описание</h3>
+            <p class="placeholder-text">
+              [Добавьте описание магазина: ассортимент, бренд, особенности]
+            </p>
+          </section>
+
+          <section class="shop-modal__section shop-modal__grid">
+            <div>
+              <h3>Контакты</h3>
+              <ul class="placeholder-list">
+                <li>
+                  <span>Телефон</span
+                  ><span class="placeholder-text">не указан</span>
+                </li>
+                <li>
+                  <span>Email</span
+                  ><span class="placeholder-text">не указан</span>
+                </li>
+                <li>
+                  <span>Соцсети</span
+                  ><span class="placeholder-text">не указаны</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Режим работы</h3>
+              <ul class="placeholder-list">
+                <li>
+                  <span>Пн – Вс</span
+                  ><span class="placeholder-text">уточняется</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="shop-modal__section">
+            <h3>Сайт / страница сети</h3>
+            <p class="placeholder-text">
+              [Вставьте ссылку на официальный сайт или страницу магазина в
+              соцсетях]
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
